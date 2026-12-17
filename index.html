@@ -130,6 +130,13 @@ textarea{min-height:58px;resize:none}
 .steps{display:flex;flex-wrap:wrap;gap:2px 16px;margin:4px 0 0;padding:0;list-style:none;font-size:11px}
 .tri{display:grid;grid-template-columns:minmax(0,140px) minmax(0,1fr);gap:16px;align-items:center}
 .tri svg,.bal svg{width:100%;height:auto}
+/* the balance of the three codes: the diagram in the middle of the column, as large as the free space allows */
+.tri2{position:relative;flex:1 1 auto;min-height:120px;max-height:260px;margin:4px 0 10px}
+.tri2 svg{position:absolute;inset:0;width:100%;height:100%}
+.tri2 .t{vector-effect:non-scaling-stroke}
+.tri2 text{font:500 11px "IBM Plex Mono",monospace;fill:var(--ink)}
+.tri2t{text-align:center;max-width:52ch;margin:0 auto}
+.tri2t p{margin:0 0 4px}
 svg .t{fill:none;stroke:var(--ink)}
 .tri text,.bal text{font:500 12px "IBM Plex Mono",monospace;fill:var(--ink)}
 .toggle{display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0 0}.toggle input{width:18px;height:18px;min-height:0}
@@ -201,7 +208,7 @@ const PARS=[
   {id:'m6',c:'B',x:1,q:'Are the quantities of each material known, in kg or m²?',g:'Measuring what is built is the only way to compare one exhibition with the next.'},
   {id:'m7',c:'B',x:1,q:'Are coatings, laminates and PVC prints avoided, or kept separable?',g:'Untreated or mono-material surfaces, and prints on separable supports, are easier to recover.'}]},
  {id:'reu',n:'02',name:'Reuse',claim:'The most sustainable exhibit is the one you do not need to build from scratch.',body:'Born to cut costs, reuse is now the sector’s most concrete practice, and modularity is its condition. Working with modules means thinking about connections and joints, about time, and about systems: how a display can change to host different contents.',qs:[
-  {id:'r1',c:'B',q:'Does it use parts taken from storage or from earlier shows?',g:'Parts that already exist can be the starting point of a new display.',k:'Case to be added (M. Cason Villa)'},
+  {id:'r1',c:'B',q:'Does it use parts taken from storage or from earlier shows?',g:'Parts that already exist can be the starting point of a new display.'},
   {id:'r2',c:'B',q:'Can the same parts be rearranged into different layouts, to host different contents?',g:'An exhibit can be designed as a system to be reconfigured, rather than as a single, fixed show.',k:'7 allestimenti, Teatro del Falcone, Fronzoni, 1979–81'},
   {id:'r3',c:'B',q:'Were the joints designed with care, for assembly, dismantling and adapting to other spaces?',g:'Designing the joint carefully opens up many questions at once: assembly, dismantling, geometry and form.',k:'RAI Pavilion, Castiglioni, 1956'},
   {id:'r4',c:'B',q:'Does the modular system keep the spatial and narrative quality of the show?',g:'Modular does not have to mean basic: the quality depends on who is involved, and when.',k:'Tension 3 · Medaglia d’oro all’architettura italiana, Scandurra, 2009'},
@@ -210,7 +217,7 @@ const PARS=[
   {id:'r7',c:'A',q:'Is the room equipped so the next show can build less (grid, tracks, power, light)?',g:'A room equipped once can host many shows that build less.'},
   {id:'rx1',c:'C',x:1,q:'Are crates, packing and frames for the works reused?',g:'Crates and packing can be kept and reused across loans and shows.'}]},
  {id:'eol',n:'03',name:'End of life',claim:'What happens to an exhibit after closing day?',body:'Reversible joints make it possible to take a display apart, but that is only part of the answer. Here the question is whether a display was planned to have further lives: updated over time, or staged again in other places. Brazil’s pavilion at Expo Milano 2015 used dry joints, but no second life was planned; planning one could have cut its impacts by up to 40% (Arrigoni et al. 2018).',qs:[
-  {id:'e1',c:'B',q:'Was the display planned from the start to have further lives: moved, or staged again elsewhere?',g:'The design can follow the life the exhibition is expected to have.',k:'Case to be added (M. Cason Villa)'},
+  {id:'e1',c:'B',q:'Was the display planned from the start to have further lives: moved, or staged again elsewhere?',g:'The design can follow the life the exhibition is expected to have.'},
   {id:'e2',c:'B',q:'Can it be updated over time, changing parts and contents while the structure stays?',g:'A display that can be updated keeps postponing its own end of life.',k:'ADI Design Museum, Migliore+Servetto and Lupi, 2021'},
   {id:'e3',c:'A',q:'Does the venue go back to exactly as it was, with nothing drilled, glued or painted?',g:'It helps to think about the venue as it will be after the exhibition closes.',k:'Concrete Poetry, Fronzoni, Venice 1969'},
   {id:'e4',c:'B',q:'Is it known where each part goes after closing day?',g:'Many second lives are lost only because nobody planned them.',k:'Brazil Pavilion, Expo Milano 2015'},
@@ -218,7 +225,7 @@ const PARS=[
   {id:'e6',c:'B',x:1,q:'Is what cannot be reused sorted for recycling on closing day?',g:'Sorting waste on site is easier when it is planned before closing day.'},
   {id:'ex1',c:'C',x:1,q:'Are the return trips of the works and their crates planned before opening?',g:'Planning the return of the works with their arrival allows grouped trips and kept crates.'}]},
  {id:'log',n:'04',name:'Logistics',claim:'Exhibitions travel.',body:'To the venue, back to storage, sometimes on to other cities. Designing a display also means designing how it is packed and moved: its volume, its weight, and the number and length of the trips it needs. Transport is still one of the least analysed parts of an exhibition’s footprint.',qs:[
-  {id:'l1',c:'B',q:'Do the walls or panels pack flat for transport?',g:'Wall systems can be designed with packing and transport in mind.',k:'Padiglione Italia, A. Castiglioni (case to be added)'},
+  {id:'l1',c:'B',q:'Do the walls or panels pack flat for transport?',g:'Wall systems can be designed with packing and transport in mind.',k:'Padiglione Italia, A. Castiglioni'},
   {id:'l2',c:'B',q:'Do the parts take up little space when dismantled?',g:'Displays can be designed to pack flat, taking up very little space when dismantled.',k:'Medaglia d’oro all’architettura italiana, Scandurra, Triennale 2009'},
   {id:'l3',c:'B',q:'Is the display light, so each trip carries little weight?',g:'Weight counts as well as volume: the lighter a display is, the less fuel each trip needs.',k:'The Good Life, WORKac, New York 2006'},
   {id:'l4',c:'B',q:'Are suppliers and builders local?',g:'Local suppliers and builders mean shorter trips.'},
@@ -358,10 +365,11 @@ function codeCard(cc){const sent=st.sent[cc.id],read=PRESETS[st.cur].read[cc.id]
  return card(top+`<div class="ans"><span class="mono">Your answer</span><p>${esc(st.desc[cc.id])} <button class="link" data-act="unsend">edit</button></p></div>
   <span class="mono rlab">Our reading · ${cc.name}, in black in the drawing</span>
   <div class="reading">${read?`<p>${esc(read)}</p>`:''}<p class="def">${esc(cc.def)}</p></div>
-  <div class="end weigh"><span class="mono">The weight of the code</span><p>The cluster uses the codes to give each one a weight: in every exhibition only two codes are predominant, while the third stays in the background. How much does the “${cc.name}” weigh here?</p><div class="opts" style="margin:0">${WT.map(([k,l])=>`<button data-w="${k}">${l}</button>`).join('')}</div></div>`)}
+  <div class="end weigh"><span class="mono">The weight of the code</span><p>The cluster uses the codes to give each one a weight: often, though not always, two codes are predominant in an exhibition, while the third stays in the background. How much does the “${cc.name}” weigh here?</p><div class="opts" style="margin:0">${WT.map(([k,l])=>`<button data-w="${k}">${l}</button>`).join('')}</div></div>`)}
 function resultCard(){const r=balance();
  return card(`<span class="chip" style="align-self:flex-start">Result</span><p class="q">The balance of the three codes</p>
-  <div class="tri">${triSVG([st.w])}<div><p>${esc(r.t)}</p>${r.k?`<p class="mono">Compare: ${esc(r.k)}</p>`:''}${r.e?`<p>${esc(r.e)}</p>`:''}</div></div>
+  <div class="tri2">${triSVG([st.w])}</div>
+  <div class="tri2t"><p>${esc(r.t)}</p>${r.k?`<p class="mono">Compare: ${esc(r.k)}</p>`:''}${r.e?`<p>${esc(r.e)}</p>`:''}</div>
   <div class="acts end"><span class="mono">To change a code, open the line above.</span><button class="btn" data-act="go2">Continue to the sustainability analysis</button></div>`)}
 function parIntro(p,pi){const qs=live(p);
  return card(`<span class="chip" style="align-self:flex-start">Parameter ${p.n}</span><p class="q big">${p.name}</p><p class="say">${esc(p.claim)}</p>
@@ -372,8 +380,7 @@ function parIntro(p,pi){const qs=live(p);
 function qCard(p,q,qi){const qs=live(p),v=st.a[q.id],needs=v==='n'||v==='p',code=CODES.find(c=>c.id===q.c),ok=(st.prop[q.id]||'').trim();
  return card(`<div class="acts"><span><span class="chip" title="Shown in black in the drawing">${sw()}${q.c} · ${code.short}</span>${q.x?'<span class="chip ext">extra</span>':''}</span><span class="mono">${p.name} · ${qi+1} of ${qs.length} · <button class="link" data-act="back">back</button></span></div>
   <p class="q">${esc(q.q)}</p><div class="opts">${OPTS.map(([k,l])=>`<button data-v="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>
-  ${needs?`<div class="note"><span class="mono">From the cases</span> ${esc(q.g)}${q.k?` <span class="mono">(${esc(q.k)})</span>`:''}</div>
-  <div class="prow"><label class="f">Your proposal for this exhibition (needed to continue)<textarea id="prop" placeholder="What would you change, and how?">${esc(st.prop[q.id]||'')}</textarea></label><button class="btn" data-act="next" ${ok?'':'disabled'}>Next</button></div>`
+  ${needs?`<div class="prow"><label class="f">Your proposal for this exhibition (needed to continue)<textarea id="prop" placeholder="What would you change, and how?">${esc(st.prop[q.id]||'')}</textarea></label><button class="btn" data-act="next" ${ok?'':'disabled'}>Next</button></div>`
   :v?'<div class="acts end" style="justify-content:flex-end"><button class="btn" data-act="next">Next</button></div>':''}`)}
 function recCard(){const n=tally(),x=n.p+n.n;
  return card(`<h2>${STEP.rec.h}</h2><p class="mono" style="margin:10px 0 4px">${n.y} yes · ${n.p} partly · ${n.n} no · ${n.o} n/a</p><p>${x?`${x} points to discuss, with your proposals.`:'No points to discuss.'}</p>
